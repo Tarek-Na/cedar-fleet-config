@@ -1,0 +1,26 @@
+# A small Google sample app. For the live demo, change hello-app:1.0 to hello-app:2.0 on GitHub.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello
+  namespace: cedar-fleet
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hello
+  template:
+    metadata:
+      labels:
+        app: hello
+    spec:
+      containers:
+      - name: hello
+        image: us-docker.pkg.dev/google-samples/containers/gke/hello-app:1.0
+        resources:
+          requests:
+            cpu: 250m
+            memory: 512Mi
+          limits:
+            cpu: 250m
+            memory: 512Mi

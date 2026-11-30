@@ -1,0 +1,8 @@
+# One shared setting that Config Sync keeps the same on both clusters (fake data only).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: clinic-policy
+  namespace: cedar-fleet
+data:
+  national-ids: "masked"
